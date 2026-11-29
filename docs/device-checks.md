@@ -26,6 +26,7 @@ The e2e suite covers only the web build. Run these checks on a phone before a re
 1. Every tab opens: Today, Medications, Progress, Settings.
 2. On Android, pressing the system back button from a medication page returns to Medications, and from All entries returns to Progress.
 3. The floating Log button clears the Android gesture bar cleanly at the bottom of every tab.
+4. Opening the Log sheet and swiping down inside it dismisses the sheet without opening a row or triggering page bounce or pull-to-refresh.
 
 ## Reminders
 

@@ -13,6 +13,7 @@ Part of the `front-end` skill.
 | `today/DueCard.vue`                                   | Scheduled or active medicine card on Today: countdown slot, due badge, last-dose detail, estimated-level telemetry, `LevelBackdrop`, `Medication` link button, primary log button                                     |
 | `common/ListPager.vue`, `SortToggle.vue`              | Range caption and `v-pagination` (hidden on one page); newest or oldest first toggle                                                                                                                                  |
 | `common/AppLogo.vue`                                  | The brand: mark (`src/assets/brand/gliplog-mark.svg`) plus the two-tone wordmark                                                                                                                                      |
+| `common/BottomSheet.vue`                              | Bottom sheet with a drag handle and swipe-down dismissal; wraps every bottom sheet                                                                                                                                    |
 | `common/AppSnackbar.vue`, `AppConfirm.vue`            | Render the notify and confirm stores; mounted once in `App.vue`                                                                                                                                                       |
 | `common/UpdatePrompt.vue`                             | Service-worker update and offline-ready notices                                                                                                                                                                       |
 | `common/DisclaimerDialog.vue`                         | First-run acknowledgement: a journal, not medical advice                                                                                                                                                              |
@@ -61,6 +62,7 @@ Part of the `front-end` skill.
 ## Patterns
 
 - To log or edit anything, call `useLogStore().start(kind, context)` or `.edit(entry)`. Never mount a log dialog in a view.
+- Bottom sheets use `common/BottomSheet.vue` so every sheet shares the drag handle and swipe-down dismissal.
 - A new kind of entry is one adapter case in `useEntries.ts`, one row in `logKinds.ts`, and its dialog.
 - Dialogs reset their form from props each time they open, so abandoned edits never leak.
 - A view that edits data calls a store action, then `notify.show()`.

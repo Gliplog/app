@@ -26,7 +26,7 @@ src/
   stores/        Pinia: journal (medications, doses, weights, side effects, blood sugar, vitals), settings (units, theme, profile, reminders), photos
                  (details and thumbnail URLs), healthSync (Health apps choices), log, notify, confirm
   composables/   useBodyMetrics, useCameraAccess, useChartColors, useDoseBands, useDueItems, useInstallPrompt,
-                 useStoragePersistence, useNow, useEntries, usePaging, useHideOnScroll,
+                 useStoragePersistence, useNow, useEntries, usePaging, useHideOnScroll, useSheetSwipe,
                  usePhotoPins, useReminderSync, useReportExport, useScheduledDays, useHealthAutoSync,
                  useWeightSummary
   services/      time.ts (the only clock and date formatter), locale.ts (device region and

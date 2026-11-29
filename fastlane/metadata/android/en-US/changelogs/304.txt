@@ -1,0 +1,1 @@
+Swipe down anywhere on the Log sheet to close it.
