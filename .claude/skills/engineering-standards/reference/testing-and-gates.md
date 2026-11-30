@@ -14,7 +14,9 @@ CI (`.github/workflows/ci.yml`) runs the full gate on pull requests. Deployment
 every push to `main`. `.github/workflows/release.yml` builds the signed bundle and APK on a
 `v*` tag (see `docs/releasing.md`). `.github/workflows/android.yml` builds a debug APK from
 `npm run build:android` (Capacitor, base `/`, no service worker, `__NATIVE__` true) and fails
-if the merged manifest requests a network permission. The e2e suite covers only the web build,
+if the merged manifest requests a network permission. On ARM64 Linux dev boxes (where Android SDK
+build tools are unavailable), native APK builds run in CI or through the workspace's remote Android
+build runner (see the workspace `CLAUDE.md`). The e2e suite covers only the web build,
 so native-only paths (`src/services/nativeFileTransfer.ts`) need a check on a device.
 
 ## Tests

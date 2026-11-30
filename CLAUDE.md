@@ -19,7 +19,7 @@ All commands run on the Node version in `.nvmrc` (`nvm use`); never system Node.
 | `make check`             | Fast gate: lint, format, typecheck, token and contrast checks, markdown, knip, unit tests, build |
 | `make check-all`         | Full gate before declaring done: adds Playwright e2e (offline, PWA) and `npm audit`              |
 | `make preview`           | Serve the production build at `http://localhost:4173/app/`                                       |
-| `make android`           | Build the Capacitor bundle (`dist-android/`) and sync it into `android/`                         |
+| `make android`           | Build the Capacitor bundle (`dist-android/`) and sync it into `android/`; native APK builds run in CI (`android.yml`) or on an x86_64 Android build host |
 | `make ios`               | Build the iOS bundle (`dist-ios/`) and sync it into `ios/`; the app builds in CI, not locally    |
 | `make screenshots`       | Retake the Today and Progress screenshots in `../gliplog.github.io` with sample data             |
 | `make store-screenshots` | Retake the F-Droid and Play phone, tablet and Chromebook screenshots in `fastlane/metadata`      |
@@ -58,3 +58,5 @@ F-Droid, App Store) are in `docs/releasing.md`.
   optional, and no field the app does not use (so no gender).
 - Brand names are trademarks of their owners; Gliplog is not affiliated with any maker, and
   says so in Settings.
+- Never commit machine IP addresses, MAC addresses, PC names/hostnames, SSH host aliases, build
+  account names, or local build-host paths into git.
