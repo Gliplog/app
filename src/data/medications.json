@@ -54,7 +54,7 @@
           },
           {
             "kind": "model",
-            "citation": "Ranges group the label's start, step-up and maintenance doses"
+            "citation": "Ranges group the label's doses"
           }
         ]
       }
@@ -96,7 +96,7 @@
           },
           {
             "kind": "model",
-            "citation": "Ranges group the label's start, step-up and maintenance doses"
+            "citation": "Ranges group the label's doses"
           }
         ]
       }
@@ -153,7 +153,7 @@
           },
           {
             "kind": "model",
-            "citation": "Ranges group the label's start, step-up and maintenance doses"
+            "citation": "Ranges group the label's doses"
           }
         ]
       }
@@ -200,7 +200,7 @@
           },
           {
             "kind": "model",
-            "citation": "Ranges group the label's start, step-up and maintenance doses"
+            "citation": "Ranges group the label's doses"
           }
         ]
       }
