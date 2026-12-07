@@ -425,9 +425,39 @@ test('a compounded vial shows the dose as syringe units', async ({ page }) => {
   await page.getByRole('button', { name: 'Log dose' }).click()
   const dose = page.getByRole('dialog', { name: 'Compounded semaglutide' })
   await choose(dose, 'Dose', '0.25 mg')
-  await expect(dose.getByRole('img', { name: /filled to 10 of 100 units/ })).toBeVisible()
-  await expect(dose.locator('span').getByText('10 units', { exact: true })).toBeVisible()
+  const slider = dose.getByRole('slider')
+  await expect(slider).toHaveAccessibleName(/filled to 10 of 100 units/)
+  await expect(dose.getByRole('button', { name: 'Draw: 10 units. Edit' })).toBeVisible()
   await expect(dose.getByText(/0\.1 mL on a U-100 syringe/)).toBeVisible()
+
+  // The reverse: type a draw, then drag the barrel; the dose follows.
+  await dose.getByRole('button', { name: 'Draw: 10 units. Edit' }).click()
+  await dose.getByRole('textbox', { name: 'Draw in units' }).fill('24')
+  await page.keyboard.press('Enter')
+  await expect(dose.getByText(/0\.24 mL on a U-100 syringe/)).toBeVisible()
+  await expect(dose.getByRole('spinbutton', { name: 'Custom dose' })).toHaveValue('0.6')
+
+  const at = (units: number) =>
+    slider.evaluate((svg, u) => {
+      const m = (svg as SVGSVGElement).getScreenCTM()!
+      const p = new DOMPoint(78 + 470 * (u / 100), 64).matrixTransform(m)
+      return { x: p.x, y: p.y }
+    }, units)
+  await slider.scrollIntoViewIfNeeded()
+  const top = (await slider.boundingBox())!.y
+  const start = await at(30)
+  await page.mouse.move(start.x, start.y)
+  await page.mouse.down()
+  const loupe = page.locator('.gl-loupe')
+  await expect(loupe).toContainText('30 units')
+  const end = await at(41)
+  await page.mouse.move(end.x, end.y, { steps: 6 })
+  await expect(loupe).toContainText('41 units')
+  await page.mouse.up()
+  await expect(loupe).toBeHidden()
+  await expect(dose.getByText(/0\.41 mL on a U-100 syringe/)).toBeVisible()
+  expect(Math.abs((await slider.boundingBox())!.y - top)).toBeLessThanOrEqual(1)
+  await expect(dose.getByRole('spinbutton', { name: 'Custom dose' })).toHaveValue('1.025')
 })
 
 test('editing a medication keeps a custom interval instead of resetting it to the label', async ({

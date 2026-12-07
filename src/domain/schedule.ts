@@ -3,6 +3,8 @@
  * the user's own schedule restated, not advice: it never suggests a dose or a change.
  */
 
+import { roundTo } from './units'
+
 const HOUR_MS = 3_600_000
 const DAY_MS = 24 * HOUR_MS
 
@@ -86,4 +88,13 @@ export function syringeReading(doseMg: number, mgPerMl: number): SyringeReading 
   if (!(doseMg > 0) || !(mgPerMl > 0)) throw new RangeError('Dose and strength must be positive.')
   const ml = doseMg / mgPerMl
   return { ml, units: ml * 100 }
+}
+
+/**
+ * The dose a U-100 draw of `units` holds: the reverse of `syringeReading`. Rounded to 4 decimals
+ * so a dose set from the barrel matches its preset and reads back on the same mark.
+ */
+export function doseFromUnits(units: number, mgPerMl: number): number {
+  if (!(units > 0) || !(mgPerMl > 0)) throw new RangeError('Units and strength must be positive.')
+  return roundTo((units / 100) * mgPerMl, 4)
 }

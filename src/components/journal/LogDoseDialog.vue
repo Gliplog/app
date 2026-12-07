@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import { computed, reactive, ref, useId, watch } from 'vue'
 import { INJECTION_SITES, type DoseRow, type InjectionSite } from '@/db/database'
-import { syringeReading } from '@/domain/schedule'
+import { doseFromUnits, syringeReading } from '@/domain/schedule'
 import { formatDose, roundTo } from '@/domain/units'
 import { useJournalStore } from '@/stores/journal'
 import { useNotifyStore } from '@/stores/notify'
 import { useConfirmStore } from '@/stores/confirm'
 import { useSettingsStore } from '@/stores/settings'
 import { fromLocalInputValue, nowIso, toIso, toLocalInputValue } from '@/services/time'
+import EditableNumber from '@/components/common/EditableNumber.vue'
 import PresetPicker from '@/components/common/PresetPicker.vue'
 import SyringeGraphic from './SyringeGraphic.vue'
 import { SITE_LABELS } from './siteLabels'
@@ -81,6 +82,12 @@ const reading = computed(() => {
   return c && form.doseMg ? syringeReading(form.doseMg, c) : null
 })
 
+/** Set the dose from a draw read off the syringe: the reverse calculator. */
+function setUnits(units: number) {
+  const c = medication.value?.concentrationMgPerMl
+  if (c && units > 0) form.doseMg = doseFromUnits(units, c)
+}
+
 const valid = computed(() => !!medication.value && form.doseMg !== null && !!form.takenAt)
 
 async function save() {
@@ -143,9 +150,21 @@ async function remove() {
           input-id="dose-custom"
         />
         <div v-if="reading" class="gl-inset reading">
-          <SyringeGraphic :units="reading.units" :realistic="settings.realisticSyringe" />
+          <SyringeGraphic
+            :units="reading.units"
+            :realistic="settings.realisticSyringe"
+            :detail="formatDose(form.doseMg ?? 0)"
+            adjustable
+            @update:units="setUnits"
+          />
           <div class="reading__text" aria-live="polite">
-            <span class="gl-num text-title-large">{{ roundTo(reading.units, 1) }} units</span>
+            <EditableNumber
+              class="gl-num text-title-large"
+              :value="roundTo(reading.units, 1)"
+              unit="units"
+              label="Draw"
+              @commit="setUnits"
+            />
             <span class="gl-muted text-body-small">
               {{ roundTo(reading.ml, 3) }} mL on a U-100 syringe, at
               {{ medication?.concentrationMgPerMl }} mg/mL
@@ -200,6 +219,7 @@ async function remove() {
 .reading__text {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 2px;
 }
 

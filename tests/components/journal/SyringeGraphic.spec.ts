@@ -24,4 +24,21 @@ describe('SyringeGraphic', () => {
       expect(realistic.find(`.syringe__${part}`).exists()).toBe(true)
     }
   })
+
+  it('is a picture unless adjustable', () => {
+    const wrapper = mountWithVuetify(SyringeGraphic, { props: { units: 25 } })
+    expect(wrapper.find('svg').attributes('role')).toBe('img')
+    expect(wrapper.find('svg').attributes('tabindex')).toBeUndefined()
+  })
+
+  it('moves the draw a unit per arrow key and a numbered mark per page key', async () => {
+    const wrapper = mountWithVuetify(SyringeGraphic, { props: { units: 25, adjustable: true } })
+    const svg = wrapper.find('svg')
+    expect(svg.attributes('role')).toBe('slider')
+    expect(svg.attributes('aria-valuenow')).toBe('25')
+    await svg.trigger('keydown', { key: 'ArrowRight' })
+    await svg.trigger('keydown', { key: 'PageDown' })
+    await svg.trigger('keydown', { key: 'Home' })
+    expect(wrapper.emitted('update:units')).toEqual([[26], [15], [1]])
+  })
 })

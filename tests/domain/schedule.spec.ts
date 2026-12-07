@@ -5,6 +5,7 @@ import {
   intervalText,
   nextDueAt,
   remainingFraction,
+  doseFromUnits,
   syringeReading,
 } from '@/domain/schedule'
 
@@ -71,6 +72,20 @@ describe('syringeReading', () => {
     expect(r.ml).toBeCloseTo(0.1, 12)
     expect(r.units).toBeCloseTo(10, 12)
     expect(() => syringeReading(0, 2.5)).toThrow(RangeError)
+  })
+})
+
+describe('doseFromUnits', () => {
+  it('turns U-100 units back into a dose that reads on the same mark', () => {
+    expect(doseFromUnits(24, 2.5)).toBe(0.6)
+    expect(doseFromUnits(10, 2.5)).toBe(0.25)
+    for (const mgPerMl of [1.25, 2.5, 3, 5, 10]) {
+      for (let units = 1; units <= 100; units++) {
+        const back = syringeReading(doseFromUnits(units, mgPerMl), mgPerMl).units
+        expect(Math.round(back * 10) / 10).toBe(units)
+      }
+    }
+    expect(() => doseFromUnits(0, 2.5)).toThrow(RangeError)
   })
 })
 
