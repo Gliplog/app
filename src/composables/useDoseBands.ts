@@ -1,12 +1,23 @@
 import { computed, ref, watch, type ComputedRef, type Ref } from 'vue'
-import { dosePeriodsOverlap, type BandDose } from '@/domain/doseBands'
+import { findPkProfile } from '@/data'
+import type { SourceRef } from '@/domain/catalog'
+import { dosePeriodsOverlap, rangeKey, type BandDose } from '@/domain/doseBands'
 import { toEpochMs } from '@/services/time'
 import { useJournalStore } from '@/stores/journal'
+
+/** One medicine's dose ranges as the trend chart's notes list them. */
+export interface RangeNote {
+  key: string
+  label: string
+  ranges: { text: string; slot: number }[]
+  sources: SourceRef[]
+}
 
 /**
  * Doses prepared for the trend chart's colour bands and callout pills. Medicines dosed in
  * sequence share the line as one story; medicines dosed over overlapping periods require choosing
- * one so bands do not jump back and forth.
+ * one so bands do not jump back and forth. A catalog medicine's colours follow its profile's dose
+ * ranges.
  */
 export function useDoseBands(): {
   /** Medicines with at least one logged dose, newest first. */
@@ -17,6 +28,8 @@ export function useDoseBands(): {
   pick: ComputedRef<boolean>
   /** The doses to pass to `doseBands`. */
   doses: ComputedRef<BandDose[]>
+  /** Dose ranges of the medicines in `doses` that have them, for the chart's notes. */
+  rangeNotes: ComputedRef<RangeNote[]>
 } {
   const journal = useJournalStore()
 
@@ -32,6 +45,7 @@ export function useDoseBands(): {
           at: toEpochMs(d.takenAt),
           amount: d.doseMg,
           unitLabel: 'mg',
+          ranges: findPkProfile(group?.key)?.doseRanges?.ranges ?? null,
         },
       ]
     }),
@@ -71,5 +85,24 @@ export function useDoseBands(): {
       : allDoses.value,
   )
 
-  return { candidates, marked, pick, doses }
+  const rangeNotes = computed(() => {
+    const seen = new Set<string>()
+    const notes: RangeNote[] = []
+    for (const d of doses.value) {
+      if (seen.has(d.key)) continue
+      seen.add(d.key)
+      const ranges = findPkProfile(d.key)?.doseRanges
+      if (ranges) {
+        notes.push({
+          key: d.key,
+          label: d.label,
+          ranges: rangeKey(ranges.ranges, 'mg'),
+          sources: ranges.sources,
+        })
+      }
+    }
+    return notes
+  })
+
+  return { candidates, marked, pick, doses, rangeNotes }
 }

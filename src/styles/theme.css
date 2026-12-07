@@ -277,7 +277,7 @@
     min-height: 40px;
   }
 
-  /* Colour swatch beside a strength or medicine in a chart legend. */
+  /* Colour swatch beside a dose range in a chart's notes. */
   .gl-swatch {
     display: inline-block;
     width: 10px;
@@ -316,6 +316,22 @@
 
   .gl-swatch--dose-8 {
     background: var(--gl-chart-dose-8);
+  }
+
+  .gl-swatch--dose-9 {
+    background: var(--gl-chart-dose-9);
+  }
+
+  .gl-swatch--dose-10 {
+    background: var(--gl-chart-dose-10);
+  }
+
+  .gl-swatch--dose-11 {
+    background: var(--gl-chart-dose-11);
+  }
+
+  .gl-swatch--dose-12 {
+    background: var(--gl-chart-dose-12);
   }
 
   /* A short list of options (share privacy switches): labels at the buttons' size. */

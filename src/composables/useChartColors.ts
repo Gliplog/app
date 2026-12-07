@@ -1,5 +1,6 @@
 import { onMounted, ref, watch } from 'vue'
 import { useTheme } from 'vuetify'
+import { DOSE_SLOTS } from '@/domain/doseBands'
 
 export interface ChartColors {
   logged: string
@@ -9,7 +10,7 @@ export interface ChartColors {
   grid: string
   axis: string
   now: string
-  /** Dose band and pill colours, in slot order. */
+  /** Dose band and pill colours, in slot order (see `doseSlot`). */
   doses: string[]
   /** Text colour on a dose pill. */
   onDose: string
@@ -30,7 +31,7 @@ function readColors(): ChartColors {
     grid: read('--gl-chart-grid'),
     axis: read('--gl-chart-axis'),
     now: read('--gl-chart-now'),
-    doses: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => read(`--gl-chart-dose-${n}`)),
+    doses: Array.from({ length: DOSE_SLOTS }, (_, i) => read(`--gl-chart-dose-${i + 1}`)),
     onDose: read('--gl-chart-on-dose'),
     text: read('--gl-text-1'),
     surface: read('--gl-surface'),

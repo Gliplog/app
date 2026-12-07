@@ -13,7 +13,7 @@ medication is `docs/adding-a-medication.md`.
 
 | Section      | Holds                                                                             |
 | ------------ | --------------------------------------------------------------------------------- |
-| `pkProfiles` | One per medicine and route; doses pool by profile across brands                   |
+| `pkProfiles` | One per medicine and route; doses pool by profile; `doseRanges` colour the trend  |
 | `products`   | Brand or compounded product: strengths, titration, interval, profile, trial ids   |
 | `trials`     | Endpoint week, arms (dose, baseline kg, mean change), measure, analysis, source   |
 | `glycemic`   | Per trial: the table's source; per arm: HbA1c and, where printed, fasting glucose |
@@ -34,3 +34,6 @@ medication is `docs/adding-a-medication.md`.
 6. Compounded products reuse the brand's PK profile and trials, and their note says the trials
    studied the brand product.
 7. Ids are kebab-case and permanent: stored medications reference product ids.
+8. `doseRanges` on a profile: up to four ascending ranges (one trend chart hue each) that cover
+   every label strength of the profile's products, grouping start, step-up and maintenance
+   doses, with the labels and a `model` source as sources.

@@ -38,7 +38,7 @@ const PAIRS = [
   ['gl-info-fg', ['gl-info-bg']],
 ]
 
-const DOSE_SLOTS = Array.from({ length: 8 }, (_, i) => `gl-chart-dose-${i + 1}`)
+const DOSE_SLOTS = Array.from({ length: 12 }, (_, i) => `gl-chart-dose-${i + 1}`)
 
 let failed = false
 for (const theme of ['.v-theme--light', '.v-theme--dark']) {

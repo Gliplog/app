@@ -61,6 +61,24 @@ describe('medication catalog', () => {
     }
   })
 
+  it('gives every profile dose ranges in ascending order that cover its label strengths', () => {
+    for (const profile of catalog.pkProfiles) {
+      const ranges = profile.doseRanges?.ranges ?? []
+      expect(ranges.length, profile.id).toBeGreaterThan(0)
+      ranges.forEach((r, i) => {
+        expect(r.from, profile.id).toBeLessThanOrEqual(r.to)
+        if (i > 0) expect(ranges[i - 1]!.to, profile.id).toBeLessThan(r.from)
+      })
+      const strengths = catalog.products
+        .filter((p) => p.pkProfile === profile.id)
+        .flatMap((p) => p.strengths.values)
+      for (const mg of strengths) {
+        expect(mg, profile.id).toBeGreaterThanOrEqual(ranges[0]!.from)
+        expect(mg, profile.id).toBeLessThanOrEqual(ranges[ranges.length - 1]!.to)
+      }
+    }
+  })
+
   it('keeps label endpoints as printed (spot checks against section 14)', () => {
     const arm = (trial: string, label: string) =>
       catalog.trials.find((t) => t.id === trial)!.arms.find((a) => a.label === label)!.change

@@ -21,13 +21,85 @@
             "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11215664/"
           }
         ]
+      },
+      "doseRanges": {
+        "ranges": [
+          {
+            "from": 0.25,
+            "to": 0.9
+          },
+          {
+            "from": 1,
+            "to": 1.9
+          },
+          {
+            "from": 2,
+            "to": 2.4
+          },
+          {
+            "from": 2.5,
+            "to": 7.2
+          }
+        ],
+        "sources": [
+          {
+            "kind": "label",
+            "citation": "WEGOVY (semaglutide) US prescribing information, section 2",
+            "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee06186f-2aa3-4990-a760-757579d8f77b"
+          },
+          {
+            "kind": "label",
+            "citation": "OZEMPIC (semaglutide) injection US prescribing information, section 2",
+            "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=adec4fd2-6858-4c99-91d4-531f5f2a2d79"
+          },
+          {
+            "kind": "model",
+            "citation": "Ranges group the label's start, step-up and maintenance doses"
+          }
+        ]
       }
     },
     {
       "id": "semaglutide-tablet",
       "name": "Semaglutide tablet",
       "pk": null,
-      "pkUnavailableReason": "Only 0.4% to 2% of a semaglutide tablet is absorbed (prescribing label), and it varies day to day, so Gliplog can't estimate a level."
+      "pkUnavailableReason": "Only 0.4% to 2% of a semaglutide tablet is absorbed (prescribing label), and it varies day to day, so Gliplog can't estimate a level.",
+      "doseRanges": {
+        "ranges": [
+          {
+            "from": 1.5,
+            "to": 3.9
+          },
+          {
+            "from": 4,
+            "to": 8.9
+          },
+          {
+            "from": 9,
+            "to": 14.9
+          },
+          {
+            "from": 15,
+            "to": 25
+          }
+        ],
+        "sources": [
+          {
+            "kind": "label",
+            "citation": "RYBELSUS and OZEMPIC (semaglutide) tablets US prescribing information, section 2",
+            "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=27f15fac-7d98-4114-a2ec-92494a91da98"
+          },
+          {
+            "kind": "label",
+            "citation": "WEGOVY (semaglutide) US prescribing information, section 2",
+            "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee06186f-2aa3-4990-a760-757579d8f77b"
+          },
+          {
+            "kind": "model",
+            "citation": "Ranges group the label's start, step-up and maintenance doses"
+          }
+        ]
+      }
     },
     {
       "id": "tirzepatide-injection",
@@ -48,6 +120,42 @@
             "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d2d7da5d-ad07-4228-955f-cf7e355c8cc0"
           }
         ]
+      },
+      "doseRanges": {
+        "ranges": [
+          {
+            "from": 2.5,
+            "to": 4.9
+          },
+          {
+            "from": 5,
+            "to": 9.9
+          },
+          {
+            "from": 10,
+            "to": 14.9
+          },
+          {
+            "from": 15,
+            "to": 15
+          }
+        ],
+        "sources": [
+          {
+            "kind": "label",
+            "citation": "ZEPBOUND (tirzepatide) US prescribing information, section 2",
+            "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=487cd7e7-434c-4925-99fa-aa80b1cc776b"
+          },
+          {
+            "kind": "label",
+            "citation": "MOUNJARO (tirzepatide) US prescribing information, section 2",
+            "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d2d7da5d-ad07-4228-955f-cf7e355c8cc0"
+          },
+          {
+            "kind": "model",
+            "citation": "Ranges group the label's start, step-up and maintenance doses"
+          }
+        ]
       }
     },
     {
@@ -66,6 +174,33 @@
           {
             "kind": "model",
             "citation": "Half-life and time to peak set at the middle of the label ranges"
+          }
+        ]
+      },
+      "doseRanges": {
+        "ranges": [
+          {
+            "from": 0.8,
+            "to": 5.4
+          },
+          {
+            "from": 5.5,
+            "to": 9.9
+          },
+          {
+            "from": 10,
+            "to": 17.2
+          }
+        ],
+        "sources": [
+          {
+            "kind": "label",
+            "citation": "FOUNDAYO (orforglipron) US prescribing information, section 2",
+            "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8ac446c5-feba-474f-a103-23facb9b5c62"
+          },
+          {
+            "kind": "model",
+            "citation": "Ranges group the label's start, step-up and maintenance doses"
           }
         ]
       }

@@ -40,7 +40,7 @@ One-line rules; detail lives in `reference/`. Read a reference when its trigger 
     `useNotifyStore().show()`; never a local `v-snackbar`.
 11. Every chart has a text summary (`aria-label`), and notes and sources sit under `MoreInfo`
     below it; trial bars carry a value in text on every row; series identity never relies on
-    colour alone. A dose is told by its label and the legend's text; colour repeats it.
+    colour alone. A dose is told by its pill; colour shows its range and shade.
 12. Charts use ECharts through `echarts/core` with only the parts registered; colours come from
     `useChartColors()`, never literals.
 

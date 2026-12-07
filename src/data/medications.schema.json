@@ -66,7 +66,35 @@
             }
           ]
         },
-        "pkUnavailableReason": { "type": "string", "minLength": 1 }
+        "pkUnavailableReason": { "type": "string", "minLength": 1 },
+        "doseRanges": { "$ref": "#/definitions/doseRanges" }
+      }
+    },
+    "doseRanges": {
+      "type": "object",
+      "required": ["ranges", "sources"],
+      "additionalProperties": false,
+      "properties": {
+        "ranges": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": ["from", "to"],
+            "additionalProperties": false,
+            "properties": {
+              "from": { "type": "number", "exclusiveMinimum": 0 },
+              "to": { "type": "number", "exclusiveMinimum": 0 }
+            }
+          }
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/definitions/source" },
+          "contains": { "$ref": "#/definitions/labelOrTrial" }
+        }
       }
     },
     "titration": {

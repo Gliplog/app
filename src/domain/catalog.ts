@@ -1,3 +1,4 @@
+import type { DoseRange } from './doseBands'
 import type { PkParameters } from './pk'
 
 /**
@@ -42,6 +43,8 @@ export interface PkProfile {
   /** Human pharmacokinetics, or null when the amount in the body cannot be estimated honestly. */
   pk: CatalogPk | null
   pkUnavailableReason?: string
+  /** Dose ranges in mg for the trend chart's colours, lowest first, with where they come from. */
+  doseRanges?: { ranges: DoseRange[]; sources: SourceRef[] }
 }
 
 interface TitrationStep {

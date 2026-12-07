@@ -200,17 +200,19 @@ test('marks each change of dose on the weight line', async ({ page }) => {
   await expect(chart).toHaveAttribute('aria-label', /0\.25 mg/)
   await expect(chart).toHaveAttribute('aria-label', /0\.5 mg/)
 
-  const legend = page.getByRole('list', { name: 'Doses' })
-  await expect(legend).toBeVisible()
-  await expect(legend.getByRole('listitem')).toHaveCount(2)
-  await expect(legend).toContainText('0.25 mg')
-  await expect(legend).toContainText('0.5 mg')
+  // Pills on the line name each dose; the notes list the dose ranges behind the colours.
+  await expect(page.getByRole('list', { name: 'Doses' })).toHaveCount(0)
+  const trend = page.locator('.v-card', { has: chart })
+  await trend.getByRole('button', { name: 'More information' }).click()
+  const ranges = page.getByRole('list', { name: /dose ranges$/ })
+  await expect(ranges.getByRole('listitem')).toHaveCount(4)
+  await expect(ranges).toContainText('Up to 0.9 mg')
 
   const doses = page.getByRole('button', { name: 'Doses', exact: true })
   await expect(doses).toHaveAttribute('aria-pressed', 'true')
   await doses.click()
   await expect(doses).toHaveAttribute('aria-pressed', 'false')
-  await expect(legend).toHaveCount(0)
+  await expect(ranges).toHaveCount(0)
   await expect(chart).not.toHaveAttribute('aria-label', /Doses by date:/)
 
   await page.getByRole('button', { name: 'Share weight as an image' }).click()
