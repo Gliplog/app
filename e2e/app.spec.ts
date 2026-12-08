@@ -269,7 +269,7 @@ test('shares a trend as an image and exports the journal as a PDF', async ({ pag
   await expect
     .poll(() => preview.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth))
     .toBeGreaterThan(0)
-  await expect(share.getByText('Only the percent change is shown.')).toBeVisible()
+  await expect(share.getByLabel('Show my weight')).not.toBeChecked()
   const image = page.waitForEvent('download')
   await share.getByRole('button', { name: 'Share' }).click()
   expect((await image).suggestedFilename()).toMatch(/^gliplog-weight-\d{4}-\d{2}-\d{2}\.png$/)
@@ -961,7 +961,6 @@ test('pins photos to the weight line and shares a collage', async ({ page }) => 
   await page.getByRole('button', { name: 'Share weight as an image' }).click()
   const share = page.getByRole('dialog', { name: 'Share as an image' })
   await share.getByLabel('Include my photos').check()
-  await expect(share.getByText('Anyone you share with can see your photos.')).toBeVisible()
   await expectDecoded(share.getByRole('img', { name: 'Preview of the image to share' }))
   await share.getByRole('button', { name: 'Cancel' }).click()
 

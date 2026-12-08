@@ -50,6 +50,7 @@ const content = computed<ShareCardContent | null>(() => {
     stats,
     chart: option,
     caption: `Estimated from logged doses. Half-life ${halfLife}, from ${props.sourceText}.`,
+    disclaimer: true,
     madeAt: formatDateTime(nowIso()),
   }
 })
