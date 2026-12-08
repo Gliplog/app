@@ -215,8 +215,7 @@ describe('ProgressView', () => {
     })
 
     const { wrapper } = await mountProgress()
-    expect(wrapper.text()).toContain(
-      'Your last weigh-in on or before your first dose, as trials measure it.',
-    )
+    expect(wrapper.text()).toContain('Since ')
+    expect(wrapper.text()).not.toContain('Add a weigh-in from before your first dose.')
   })
 })

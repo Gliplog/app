@@ -39,18 +39,10 @@ const hasAnything = computed(
 
 const doseTimes = computed(() => journal.doses.map((d) => toEpochMs(d.takenAt)))
 
-const basisNote = computed(() => {
-  switch (baseline.value?.basis) {
-    case 'before-first-dose':
-      return 'Your last weigh-in on or before your first dose, as trials measure it.'
-    case 'after-first-dose':
-      return 'Your first weigh-in after your first dose. Add an earlier one for a closer comparison.'
-    case 'no-doses':
-      return 'Your first weigh-in. Log a dose to count weeks from it.'
-    default:
-      return ''
-  }
-})
+/** Trials count from the last weigh-in before the first dose; without one, ask for it. */
+const basisNote = computed(() =>
+  baseline.value?.basis === 'after-first-dose' ? 'Add a weigh-in from before your first dose.' : '',
+)
 </script>
 
 <template>
@@ -89,7 +81,8 @@ const basisNote = computed(() => {
           :note="stats.weeklyKg === null ? 'After two weeks' : undefined"
         />
       </div>
-      <p class="text-body-small gl-muted">Since {{ formatDate(stats.startAt) }}. {{ basisNote }}</p>
+      <p class="text-body-small gl-muted">Since {{ formatDate(stats.startAt) }}</p>
+      <p v-if="basisNote" class="text-body-small gl-muted">{{ basisNote }}</p>
     </section>
 
     <div class="progress-grid">
