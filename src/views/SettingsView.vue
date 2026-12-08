@@ -465,7 +465,6 @@ const formatMb = (bytes: number | null) =>
               <v-btn value="dark">Dark</v-btn>
             </v-btn-toggle>
           </div>
-          <p class="text-body-small gl-muted">Entries convert when you switch.</p>
           <v-switch
             :model-value="settings.realisticSyringe"
             label="Realistic draw visualization"
@@ -499,7 +498,6 @@ const formatMb = (bytes: number | null) =>
                 hide-details
                 @update:model-value="settings.setReminderNames(!!$event)"
               />
-              <p class="text-body-small gl-muted">When off, reminders just say a dose is due.</p>
             </div>
           </template>
           <p v-else>Add a calendar invite. For notifications, use {{ nativeApps }}.</p>
