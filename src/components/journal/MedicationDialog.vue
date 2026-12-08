@@ -5,6 +5,7 @@ import type { MedicationRow } from '@/db/database'
 import type { PkParameters } from '@/domain/pk'
 import { intervalText } from '@/domain/schedule'
 import ProjectionPanel from '@/components/charts/ProjectionPanel.vue'
+import HoldHint from '@/components/common/HoldHint.vue'
 import { useJournalStore } from '@/stores/journal'
 import { useNotifyStore } from '@/stores/notify'
 
@@ -174,20 +175,22 @@ async function save() {
           autocomplete="off"
         />
 
-        <div>
-          <p id="schedule-label" class="gl-label">How often</p>
-          <v-btn-toggle
-            v-model="form.schedule"
-            role="group"
-            mandatory
-            density="comfortable"
-            aria-labelledby="schedule-label"
-          >
-            <v-btn value="daily">Daily</v-btn>
-            <v-btn value="weekly">Weekly</v-btn>
-            <v-btn value="custom">Other</v-btn>
-          </v-btn-toggle>
-        </div>
+        <HoldHint text="Used to show when your next dose is due.">
+          <div>
+            <p id="schedule-label" class="gl-label">How often</p>
+            <v-btn-toggle
+              v-model="form.schedule"
+              role="group"
+              mandatory
+              density="comfortable"
+              aria-labelledby="schedule-label"
+            >
+              <v-btn value="daily">Daily</v-btn>
+              <v-btn value="weekly">Weekly</v-btn>
+              <v-btn value="custom">Other</v-btn>
+            </v-btn-toggle>
+          </div>
+        </HoldHint>
         <v-text-field
           v-if="form.schedule === 'custom'"
           v-model="form.customDays"
@@ -197,7 +200,6 @@ async function save() {
           inputmode="numeric"
           :error-messages="errors.customDays"
         />
-        <p class="text-body-small gl-muted">Used to show when your next dose is due.</p>
 
         <template v-if="showsConcentration">
           <v-text-field
@@ -213,7 +215,9 @@ async function save() {
         </template>
 
         <template v-if="isOther">
-          <p class="gl-label">Your own half-life (optional)</p>
+          <HoldHint text="Used only for the level chart.">
+            <p class="gl-label">Your own half-life (optional)</p>
+          </HoldHint>
           <div class="d-flex ga-3 align-start">
             <v-text-field
               v-model="form.halfLife"
@@ -232,7 +236,6 @@ async function save() {
               :error="!!errors.pk"
             />
           </div>
-          <p class="text-body-small gl-muted">Used only for the level chart.</p>
         </template>
 
         <v-expand-transition>

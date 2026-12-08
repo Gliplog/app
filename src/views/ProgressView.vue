@@ -9,6 +9,7 @@ import { useJournalStore } from '@/stores/journal'
 import { useSettingsStore } from '@/stores/settings'
 import { mdiChevronRight, mdiFilePdfBox } from '@/plugins/icons'
 import StatTile from '@/components/common/StatTile.vue'
+import HoldHint from '@/components/common/HoldHint.vue'
 import TrendCard from '@/components/charts/TrendCard.vue'
 import CohortSection from '@/components/charts/CohortSection.vue'
 import PhotosCard from '@/components/photos/PhotosCard.vue'
@@ -43,6 +44,13 @@ const doseTimes = computed(() => journal.doses.map((d) => toEpochMs(d.takenAt)))
 const basisNote = computed(() =>
   baseline.value?.basis === 'after-first-dose' ? 'Add a weigh-in from before your first dose.' : '',
 )
+const BASIS_HINTS = {
+  'before-first-dose':
+    'From your last weigh-in on or before your first dose, as trials measure it.',
+  'after-first-dose': 'From your first weigh-in after your first dose.',
+  'no-doses': 'From your first weigh-in.',
+} as const
+const basisHint = computed(() => BASIS_HINTS[baseline.value?.basis ?? 'no-doses'])
 </script>
 
 <template>
@@ -81,7 +89,9 @@ const basisNote = computed(() =>
           :note="stats.weeklyKg === null ? 'After two weeks' : undefined"
         />
       </div>
-      <p class="text-body-small gl-muted">Since {{ formatDate(stats.startAt) }}</p>
+      <HoldHint :text="basisHint">
+        <p class="text-body-small gl-muted">Since {{ formatDate(stats.startAt) }}</p>
+      </HoldHint>
       <p v-if="basisNote" class="text-body-small gl-muted">{{ basisNote }}</p>
     </section>
 
