@@ -370,7 +370,7 @@ test('logs side effects and blood sugar, in the units chosen in Settings', async
   await expect(page.getByText('Stomach pain')).toBeVisible()
 })
 
-test('logs blood pressure and heart rate, charts them and lists them in All entries', async ({
+test('logs blood pressure and resting heart rate, charts them and lists them in All entries', async ({
   page,
 }) => {
   await page.goto('./')
@@ -380,7 +380,7 @@ test('logs blood pressure and heart rate, charts them and lists them in All entr
   await page.getByRole('button', { name: 'Log', exact: true }).click()
   await page
     .getByRole('dialog', { name: 'Log' })
-    .getByRole('button', { name: 'Vitals', exact: true })
+    .getByRole('button', { name: /^Vitals\b/ })
     .click()
   const vitals = page.getByRole('dialog', { name: 'Vitals' })
   await vitals.getByLabel('Systolic').fill('82')
@@ -396,18 +396,21 @@ test('logs blood pressure and heart rate, charts them and lists them in All entr
   await page.getByRole('button', { name: 'Log', exact: true }).click()
   await page
     .getByRole('dialog', { name: 'Log' })
-    .getByRole('button', { name: 'Vitals', exact: true })
+    .getByRole('button', { name: /^Vitals\b/ })
     .click()
-  await choose(vitals, 'Reading', 'Heart rate')
+  await choose(vitals, 'Reading', 'Resting heart rate')
   await vitals.getByLabel('Resting heart rate').fill('64')
   await vitals.getByRole('button', { name: 'Save' }).click()
   await expect(page.getByText('Reading logged')).toBeVisible()
+  await expect(page.getByText('Resting heart rate', { exact: true }).first()).toBeVisible()
   await expect(page.getByText('64 bpm', { exact: true }).first()).toBeVisible()
 
   await page.getByRole('link', { name: 'Progress', exact: true }).first().click()
   await choose(page, 'Measure', 'Blood pressure')
   await expect(page.getByRole('img', { name: /^Systolic from 128 mmHg/ })).toBeVisible()
-  await page.getByRole('button', { name: 'Share blood pressure as an image' }).click()
+  await choose(page, 'Measure', 'Resting heart rate')
+  await expect(page.getByRole('img', { name: /^Resting heart rate from 64 bpm/ })).toBeVisible()
+  await page.getByRole('button', { name: 'Share resting heart rate as an image' }).click()
   await expect(page.getByRole('dialog', { name: 'Share as an image' })).toBeVisible()
   await page.keyboard.press('Escape')
 

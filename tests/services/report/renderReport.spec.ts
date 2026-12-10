@@ -206,7 +206,7 @@ describe('renderReport', () => {
       '(Indigestion \\(dyspepsia\\))',
       '(6.8%)',
       '(118 mg/dL)',
-      '(Blood pressure and heart rate)',
+      '(Blood pressure and resting heart rate)',
       '(126/81 mmHg)',
       '(66 bpm)',
     ]) {
@@ -222,7 +222,7 @@ describe('renderReport', () => {
       '(Weight)',
       '(HbA1c)',
       '(Blood glucose)',
-      '(Blood pressure and heart rate)',
+      '(Blood pressure and resting heart rate)',
       '(Compared with trial cohorts)',
       '(Estimated levels)',
       '(Side effects)',

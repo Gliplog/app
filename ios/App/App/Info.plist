@@ -54,9 +54,9 @@
 	<key>NSCameraUsageDescription</key>
 	<string>Take a progress photo. Photos stay on this device unless you share them.</string>
 	<key>NSHealthShareUsageDescription</key>
-	<string>Gliplog imports the weight, glucose, blood pressure and heart rate readings you choose in Settings, Health apps.</string>
+	<string>Gliplog imports the weight, glucose, blood pressure and resting heart rate readings you choose in Settings, Health apps.</string>
 	<key>NSHealthUpdateUsageDescription</key>
-	<string>Gliplog exports the weight, glucose, blood pressure and heart rate readings you choose in Settings, Health apps.</string>
+	<string>Gliplog exports the weight, glucose, blood pressure and resting heart rate readings you choose in Settings, Health apps.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Choose a progress photo. Photos stay on this device unless you share them.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>

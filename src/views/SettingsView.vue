@@ -520,7 +520,7 @@ const formatMb = (bytes: number | null) =>
           }}</v-card-subtitle>
         </v-card-item>
         <v-card-text class="gl-stack">
-          <p>Import and export weight, glucose, blood pressure and heart rate.</p>
+          <p>Import and export weight, glucose, blood pressure and resting heart rate.</p>
           <div class="gl-actions">
             <v-btn variant="tonal" :prepend-icon="mdiHeartPulse" :to="{ name: 'health' }">
               Set up sync

@@ -66,6 +66,10 @@ describe('LogHost', () => {
       el.textContent?.trim(),
     )
     expect(items).toEqual(['Dose', 'Weight', 'Side effect', 'Blood sugar', 'Vitals', 'Photo'])
+    const subtitles = [...sheet.querySelectorAll('.v-list-item-subtitle')].map((el) =>
+      el.textContent?.trim(),
+    )
+    expect(subtitles).toContain('Blood pressure, resting heart rate')
   })
 
   it('opens an empty Weigh-in dialog when Weight is chosen', async () => {
