@@ -514,7 +514,7 @@ test('settings names the trademark holders and says Gliplog is not affiliated', 
   await page.goto('./#/settings')
   await acceptDisclaimer(page)
   await expect(
-    page.getByText(/Ozempic, Wegovy and Rybelsus are trademarks of Novo Nordisk/),
+    page.getByText(/Ozempic, Wegovy, Rybelsus and Glemway are trademarks of Novo Nordisk/),
   ).toBeVisible()
   await expect(
     page.getByText(/Mounjaro, Zepbound and\s+Foundayo are trademarks of Eli Lilly/),

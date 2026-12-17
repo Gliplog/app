@@ -30,6 +30,7 @@ describe('medication catalog', () => {
     for (const id of [
       'ozempic',
       'wegovy',
+      'glemway',
       'mounjaro',
       'zepbound',
       'compounded-semaglutide',

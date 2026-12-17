@@ -38,7 +38,7 @@ Live at [gliplog.com/app](https://gliplog.com/app/). The project site is
 
 ## Medications
 
-Ozempic, Wegovy (pen and tablets), Mounjaro, Zepbound, Foundayo, Rybelsus, Ozempic tablets,
+Ozempic, Wegovy (pen and tablets), Glemway (CagriSema), Mounjaro, Zepbound, Foundayo, Rybelsus, Ozempic tablets,
 compounded semaglutide and compounded tirzepatide, plus anything else you name yourself. Adding
 one is a data change: see [docs/adding-a-medication.md](docs/adding-a-medication.md).
 

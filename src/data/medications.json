@@ -60,6 +60,71 @@
       }
     },
     {
+      "id": "cagrisema-injection",
+      "name": "Semaglutide and cagrilintide injection",
+      "pk": {
+        "halfLifeHours": 168,
+        "tmaxHours": 56,
+        "notes": "Both components act for about a week: semaglutide half-life about 168 h, cagrilintide 159 to 195 h. The curve follows semaglutide (168 h, peak 56 h) and counts mg of each medicine, so 2.4 means 2.4 mg/2.4 mg.",
+        "sources": [
+          {
+            "kind": "label",
+            "citation": "WEGOVY (semaglutide) US prescribing information, section 12.3",
+            "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee06186f-2aa3-4990-a760-757579d8f77b"
+          },
+          {
+            "kind": "trial",
+            "citation": "Clinical Pharmacokinetics of Semaglutide: A Systematic Review (2024)",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11215664/"
+          },
+          {
+            "kind": "trial",
+            "citation": "Enebo et al., cagrilintide phase 1b, Lancet 2021",
+            "url": "https://doi.org/10.1016/S0140-6736(21)00845-X"
+          },
+          {
+            "kind": "model",
+            "citation": "One curve for both components; the semaglutide values are used"
+          }
+        ]
+      },
+      "doseRanges": {
+        "ranges": [
+          {
+            "from": 0.25,
+            "to": 0.9
+          },
+          {
+            "from": 1,
+            "to": 1.6
+          },
+          {
+            "from": 1.7,
+            "to": 2.3
+          },
+          {
+            "from": 2.4,
+            "to": 2.4
+          }
+        ],
+        "sources": [
+          {
+            "kind": "trial",
+            "citation": "Novo Nordisk, FDA approval of Glemway (semaglutide and cagrilintide) injection 2.4 mg/2.4 mg, 17 December 2026"
+          },
+          {
+            "kind": "trial",
+            "citation": "Davies et al., REDEFINE 1, N Engl J Med 2025 (dose escalation every 4 weeks to 2.4 mg/2.4 mg)",
+            "url": "https://doi.org/10.1056/NEJMoa2502081"
+          },
+          {
+            "kind": "model",
+            "citation": "Ranges group the escalation doses"
+          }
+        ]
+      }
+    },
+    {
       "id": "semaglutide-tablet",
       "name": "Semaglutide tablet",
       "pk": null,
@@ -296,6 +361,57 @@
       "pkProfile": "semaglutide-injection",
       "trialIds": ["step-1", "step-up", "step-3", "step-2", "step-up-t2d"],
       "note": "Approved for chronic weight management."
+    },
+    {
+      "id": "glemway",
+      "name": "Glemway",
+      "kind": "brand",
+      "molecule": "semaglutide and cagrilintide",
+      "route": "injection",
+      "maker": "Novo Nordisk",
+      "intervalDays": 7,
+      "strengths": {
+        "values": [0.25, 0.5, 1, 1.7, 2.4],
+        "source": {
+          "kind": "trial",
+          "citation": "Novo Nordisk press release, 17 December 2026 (0.25 mg/0.25 mg, 0.5 mg/0.5 mg, 2.4 mg/2.4 mg); REDEFINE 1 escalation steps, N Engl J Med 2025",
+          "url": "https://doi.org/10.1056/NEJMoa2502081"
+        }
+      },
+      "titration": {
+        "unit": "week",
+        "steps": [
+          {
+            "from": 1,
+            "doseMg": 0.25
+          },
+          {
+            "from": 5,
+            "doseMg": 0.5
+          },
+          {
+            "from": 9,
+            "doseMg": 1
+          },
+          {
+            "from": 13,
+            "doseMg": 1.7
+          },
+          {
+            "from": 17,
+            "doseMg": 2.4
+          }
+        ],
+        "maintenance": "2.4 mg/2.4 mg once weekly after 16 weeks of escalation, as in REDEFINE 1.",
+        "source": {
+          "kind": "trial",
+          "citation": "Davies et al., REDEFINE 1, N Engl J Med 2025 (dose escalation every 4 weeks to 2.4 mg/2.4 mg)",
+          "url": "https://doi.org/10.1056/NEJMoa2502081"
+        }
+      },
+      "pkProfile": "cagrisema-injection",
+      "trialIds": ["redefine-1", "redefine-1-efficacy"],
+      "note": "Approved for weight management. Known in trials as CagriSema. One pen gives both medicines; a dose of 2.4 means 2.4 mg of each."
     },
     {
       "id": "mounjaro",
@@ -1408,6 +1524,64 @@
         "kind": "label",
         "citation": "FOUNDAYO (orforglipron) US prescribing information, section 14",
         "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8ac446c5-feba-474f-a103-23facb9b5c62"
+      }
+    },
+    {
+      "id": "redefine-1",
+      "name": "REDEFINE 1",
+      "molecule": "semaglutide and cagrilintide",
+      "route": "injection",
+      "population": "obesity",
+      "design": "3,417 adults with obesity, or overweight with a weight-related condition, without diabetes; reduced-calorie diet and activity",
+      "weeks": 68,
+      "measure": "percent",
+      "arms": [
+        {
+          "label": "Placebo",
+          "doseMg": null,
+          "baselineKg": 107.05,
+          "change": -2.8
+        },
+        {
+          "label": "CagriSema 2.4 mg/2.4 mg",
+          "doseMg": 2.4,
+          "baselineKg": 107.05,
+          "change": -20.4
+        }
+      ],
+      "analysis": "Treatment regimen estimand: everyone randomised, whether or not they stayed on treatment. Baseline printed as 236 lb (107.05 kg).",
+      "source": {
+        "kind": "trial",
+        "citation": "Novo Nordisk, FDA approval of Glemway (semaglutide and cagrilintide) injection 2.4 mg/2.4 mg, 17 December 2026"
+      }
+    },
+    {
+      "id": "redefine-1-efficacy",
+      "name": "REDEFINE 1 (on treatment)",
+      "molecule": "semaglutide and cagrilintide",
+      "route": "injection",
+      "population": "obesity",
+      "design": "3,417 adults with obesity, or overweight with a weight-related condition, without diabetes; reduced-calorie diet and activity",
+      "weeks": 68,
+      "measure": "percent",
+      "arms": [
+        {
+          "label": "Placebo",
+          "doseMg": null,
+          "baselineKg": 107.05,
+          "change": -2.3
+        },
+        {
+          "label": "CagriSema 2.4 mg/2.4 mg",
+          "doseMg": 2.4,
+          "baselineKg": 107.05,
+          "change": -22.7
+        }
+      ],
+      "analysis": "Efficacy estimand: the effect if everyone stayed on treatment and used no other weight loss therapy. Baseline printed as 236 lb (107.05 kg).",
+      "source": {
+        "kind": "trial",
+        "citation": "Novo Nordisk, FDA approval of Glemway (semaglutide and cagrilintide) injection 2.4 mg/2.4 mg, 17 December 2026"
       }
     }
   ]

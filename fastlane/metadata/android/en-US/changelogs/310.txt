@@ -1,0 +1,1 @@
+Adds Glemway (CagriSema) support: doses, level estimates and REDEFINE 1 trial comparison.

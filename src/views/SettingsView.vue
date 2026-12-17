@@ -714,10 +714,10 @@ const formatMb = (bytes: number | null) =>
             estimates. Compounded medicines are not FDA-approved.
           </p>
           <p>
-            Ozempic, Wegovy and Rybelsus are trademarks of Novo Nordisk A/S. Mounjaro, Zepbound and
-            Foundayo are trademarks of Eli Lilly and Company. Brand names are used only to identify
-            the medicines. Gliplog is not affiliated with, endorsed by or sponsored by Novo Nordisk,
-            Eli Lilly or any other manufacturer or pharmacy.
+            Ozempic, Wegovy, Rybelsus and Glemway are trademarks of Novo Nordisk A/S. Mounjaro,
+            Zepbound and Foundayo are trademarks of Eli Lilly and Company. Brand names are used only
+            to identify the medicines. Gliplog is not affiliated with, endorsed by or sponsored by
+            Novo Nordisk, Eli Lilly or any other manufacturer or pharmacy.
           </p>
           <p>
             Gliplog is free software under the GNU Affero General Public License, version 3
