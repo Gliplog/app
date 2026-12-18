@@ -163,7 +163,7 @@
         },
         "pkProfile": { "$ref": "#/definitions/id" },
         "trialIds": { "type": "array", "items": { "$ref": "#/definitions/id" } },
-        "note": { "type": "string", "minLength": 1 }
+        "note": { "type": "string" }
       }
     },
     "trial": {

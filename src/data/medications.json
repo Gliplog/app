@@ -309,7 +309,7 @@
       },
       "pkProfile": "semaglutide-injection",
       "trialIds": ["sustain-1", "sustain-forte", "surpass-2", "step-2"],
-      "note": "Approved for type 2 diabetes."
+      "note": ""
     },
     {
       "id": "wegovy",
@@ -360,7 +360,7 @@
       },
       "pkProfile": "semaglutide-injection",
       "trialIds": ["step-1", "step-up", "step-3", "step-2", "step-up-t2d"],
-      "note": "Approved for chronic weight management."
+      "note": ""
     },
     {
       "id": "glemway",
@@ -411,7 +411,7 @@
       },
       "pkProfile": "cagrisema-injection",
       "trialIds": ["redefine-1", "redefine-1-efficacy"],
-      "note": "Approved for weight management. Known in trials as CagriSema. One pen gives both medicines; a dose of 2.4 means 2.4 mg of each."
+      "note": "One pen gives both medicines. A dose of 2.4 means 2.4 mg of each."
     },
     {
       "id": "mounjaro",
@@ -446,7 +446,7 @@
       },
       "pkProfile": "tirzepatide-injection",
       "trialIds": ["surpass-1", "surpass-2", "surmount-2"],
-      "note": "Approved for type 2 diabetes."
+      "note": ""
     },
     {
       "id": "zepbound",
@@ -485,7 +485,7 @@
       },
       "pkProfile": "tirzepatide-injection",
       "trialIds": ["surmount-1", "surmount-2"],
-      "note": "Approved for chronic weight management and obstructive sleep apnea."
+      "note": ""
     },
     {
       "id": "wegovy-tablet",
@@ -532,7 +532,7 @@
       },
       "pkProfile": "semaglutide-tablet",
       "trialIds": ["oasis-4"],
-      "note": "Approved for chronic weight management. Taken daily on an empty stomach."
+      "note": "Taken daily on an empty stomach."
     },
     {
       "id": "foundayo",
@@ -575,7 +575,7 @@
       },
       "pkProfile": "orforglipron-tablet",
       "trialIds": ["attain-1", "attain-2"],
-      "note": "Approved for chronic weight management. Taken daily, with or without food."
+      "note": "Taken daily, with or without food."
     },
     {
       "id": "rybelsus",

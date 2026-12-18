@@ -41,15 +41,9 @@ const userSupplied = computed(() => props.override !== null)
 
 <template>
   <section v-if="params" class="projection-panel gl-stack" aria-label="Projected levels">
-    <div>
-      <p class="gl-eyebrow">Projected levels</p>
-      <p class="text-body-small gl-muted">
-        <template v-if="amount !== null">
-          At {{ formatAmount(amount, unitLabel) }} {{ intervalLabel }}.
-        </template>
-        <template v-else>Percent of steady peak. Log a dose to see amounts.</template>
-      </p>
-    </div>
+    <p v-if="amount !== null" class="text-body-small gl-muted">
+      At {{ formatAmount(amount, unitLabel) }} {{ intervalLabel }}.
+    </p>
     <div class="d-flex flex-wrap ga-2 align-center">
       <span class="gl-badge gl-badge--brand gl-num"
         >half-life {{ formatHours(params.halfLifeHours) }}</span

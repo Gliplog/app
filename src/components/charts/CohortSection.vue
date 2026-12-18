@@ -200,7 +200,7 @@ const trialCount = computed(() =>
     <div>
       <h2 class="gl-display text-title-large">Compared with trial cohorts</h2>
       <p class="gl-muted section-intro">
-        Your change beside the published averages from {{ product.molecule }} trials.
+        Published averages from {{ product.molecule }} trials.
         <template v-if="product.kind === 'compounded'"
           >These trials used the brand product.</template
         >

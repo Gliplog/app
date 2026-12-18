@@ -6,6 +6,7 @@ import type { PkParameters } from '@/domain/pk'
 import { intervalText } from '@/domain/schedule'
 import ProjectionPanel from '@/components/charts/ProjectionPanel.vue'
 import HoldHint from '@/components/common/HoldHint.vue'
+import MoreInfo from '@/components/common/MoreInfo.vue'
 import { useJournalStore } from '@/stores/journal'
 import { useNotifyStore } from '@/stores/notify'
 
@@ -166,7 +167,7 @@ async function save() {
           persistent-hint
           @update:model-value="chooseProduct"
         />
-        <p v-if="product" class="text-body-small gl-muted">{{ product.note }}</p>
+        <p v-if="product?.note" class="text-body-small gl-muted">{{ product.note }}</p>
         <v-text-field
           v-if="isOther"
           v-model="form.name"
@@ -238,9 +239,8 @@ async function save() {
           </div>
         </template>
 
-        <v-expand-transition>
+        <MoreInfo v-if="intervalDays !== null" label="Projected levels" lazy>
           <ProjectionPanel
-            v-if="intervalDays !== null"
             :source="pkProfile"
             :override="ownPk"
             :interval-hours="intervalDays * 24"
@@ -249,7 +249,7 @@ async function save() {
             :history="history"
             unit-label="mg"
           />
-        </v-expand-transition>
+        </MoreInfo>
 
         <v-textarea v-model="form.notes" label="Notes (optional)" />
       </v-card-text>

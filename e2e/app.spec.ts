@@ -94,8 +94,9 @@ test('projects levels while adding a medication, then draws a level backdrop on 
   const dialog = page.getByRole('dialog', { name: 'Medication' })
   const panel = dialog.getByRole('region', { name: 'Projected levels' })
 
-  // No dose is logged, so nothing reads in mg and no dose is implied.
-  await expect(panel.getByText('Percent of steady peak.', { exact: false })).toBeVisible()
+  // Levels stay folded away until asked for. No dose is logged, so no dose is implied.
+  await expect(panel).toBeHidden()
+  await dialog.getByRole('button', { name: 'Projected levels' }).click()
   await expect(panel.getByText('Steady by')).toBeVisible()
   await expect(panel.getByRole('img', { name: /Projected levels\. Steady by/ })).toBeVisible()
   await expect(panel).not.toContainText(/\d mg/)
@@ -104,6 +105,7 @@ test('projects levels while adding a medication, then draws a level backdrop on 
   await choose(dialog, 'How often', 'Other')
   await expect(panel).toBeHidden()
   await dialog.getByLabel('Every').fill('14')
+  await dialog.getByRole('button', { name: 'Projected levels' }).click()
   await expect(panel.getByRole('img', { name: /Projected levels/ })).toBeVisible()
   await dialog.getByLabel('Every').fill('0')
   await expect(panel).toBeHidden()
@@ -118,6 +120,7 @@ test('projects levels while adding a medication, then draws a level backdrop on 
   await dialog.getByLabel('Name', { exact: true }).fill('Trial drug')
   await dialog.getByLabel('Half-life', { exact: true }).fill('48')
   await dialog.getByLabel('Time to peak').fill('6')
+  await dialog.getByRole('button', { name: 'Projected levels' }).click()
   await expect(panel.getByText('Your own values')).toBeVisible()
   await dialog.getByRole('button', { name: 'Cancel' }).click()
 
@@ -137,6 +140,7 @@ test('projects levels while adding a medication, then draws a level backdrop on 
   await page.getByRole('link', { name: /^Wegovy/ }).click()
   await page.getByRole('button', { name: 'Edit' }).click()
   const edit = page.getByRole('dialog', { name: 'Wegovy' })
+  await edit.getByRole('button', { name: 'Projected levels' }).click()
   await expect(edit.getByText('At 0.25 mg weekly.')).toBeVisible()
 })
 
