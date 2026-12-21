@@ -335,14 +335,12 @@ const formatMb = (bytes: number | null) =>
 <template>
   <div class="gl-page settings">
     <header class="mb-4">
-      <p class="gl-eyebrow">Preferences</p>
       <h1 class="gl-display text-headline-large">Settings</h1>
     </header>
 
     <div class="settings-grid">
       <v-card>
         <v-card-item>
-          <p class="gl-eyebrow">About you</p>
           <v-card-title>Profile</v-card-title>
         </v-card-item>
         <v-card-text class="gl-stack">
@@ -395,7 +393,6 @@ const formatMb = (bytes: number | null) =>
 
       <v-card id="units">
         <v-card-item>
-          <p class="gl-eyebrow">Display</p>
           <v-card-title>Units and appearance</v-card-title>
         </v-card-item>
         <v-card-text class="gl-stack">
@@ -477,7 +474,6 @@ const formatMb = (bytes: number | null) =>
 
       <v-card>
         <v-card-item>
-          <p class="gl-eyebrow">Reminders</p>
           <v-card-title>Dose reminders</v-card-title>
         </v-card-item>
         <v-card-text class="gl-stack">
@@ -531,7 +527,6 @@ const formatMb = (bytes: number | null) =>
 
       <v-card>
         <v-card-item>
-          <p class="gl-eyebrow">Your data</p>
           <v-card-title>Backup and restore</v-card-title>
         </v-card-item>
         <v-card-text class="gl-stack">
@@ -600,7 +595,6 @@ const formatMb = (bytes: number | null) =>
 
       <v-card id="install">
         <v-card-item>
-          <p class="gl-eyebrow">Install</p>
           <v-card-title>Add to Home Screen</v-card-title>
         </v-card-item>
         <v-card-text class="gl-stack">

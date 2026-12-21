@@ -152,11 +152,10 @@ async function save() {
         <v-card-title :id="titleId">{{ medication ? medication.name : 'Medication' }}</v-card-title>
       </v-card-item>
       <v-card-text class="gl-stack">
-        <v-autocomplete
+        <v-select
           :model-value="form.productId"
           :items="productItems"
           label="Medication"
-          auto-select-first
           :clearable="false"
           :disabled="!!medication && journal.dosesFor(medication.id).length > 0"
           :hint="

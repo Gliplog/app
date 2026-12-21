@@ -1,0 +1,1 @@
+Updated Glemway (CagriSema) dosing, pharmacokinetics, and REDEFINE 1 & 2 trial data from the FDA prescribing information. Added a dedicated 1M, 3M, 6M, 1Y, All range bar to Progress trends, separated from measure chips. Medication dropdown no longer opens the mobile keyboard, dialogs respect device safe areas, and redundant UI labels were removed.

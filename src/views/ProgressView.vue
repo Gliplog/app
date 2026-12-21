@@ -56,10 +56,7 @@ const basisHint = computed(() => BASIS_HINTS[baseline.value?.basis ?? 'no-doses'
 <template>
   <div class="gl-page">
     <header class="page-header mb-4">
-      <div>
-        <p class="gl-eyebrow">Over time</p>
-        <h1 class="gl-display text-headline-large">Progress</h1>
-      </div>
+      <h1 class="gl-display text-headline-large">Progress</h1>
       <v-btn
         v-if="hasAnything"
         variant="tonal"

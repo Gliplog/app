@@ -28,9 +28,7 @@ export async function openUnitsScreen(_page: Page) {}
 export async function prepareDoseTarget(page: Page) {
   await page.getByRole('button', { name: 'Add medication' }).first().click()
   const dialog = page.getByRole('dialog', { name: 'Medication' })
-  const field = dialog.getByRole('combobox', { name: 'Medication' })
-  await field.click()
-  await field.fill('Zepbound')
+  await dialog.locator('.v-select').filter({ hasText: 'Medication' }).click()
   await page.getByRole('option', { name: /^Zepbound/ }).click()
   await dialog.getByRole('button', { name: 'Save' }).click()
   await expect(page.getByText('Medication added')).toBeVisible()
@@ -63,9 +61,7 @@ export async function deleteDoseEntry(page: Page) {
 export async function prepareTodaySchedule(page: Page) {
   await page.getByRole('button', { name: 'Add medication' }).first().click()
   const dialog = page.getByRole('dialog', { name: 'Medication' })
-  const field = dialog.getByRole('combobox', { name: 'Medication' })
-  await field.click()
-  await field.fill('Wegovy')
+  await dialog.locator('.v-select').filter({ hasText: 'Medication' }).click()
   await page.getByRole('option', { name: /^Wegovy [a-z]+ ·/ }).click()
   await dialog.getByRole('button', { name: 'Save' }).click()
   await expect(page.getByText('Medication added')).toBeVisible()

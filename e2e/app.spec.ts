@@ -1,6 +1,18 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
 import { acceptDisclaimer, choose, chooseUnits, waitForServiceWorker } from './helpers'
 
+/** Opens the Medication select and picks an option, scrolling the virtualised menu if needed. */
+async function pickMedication(page: Page, dialog: Locator, name: RegExp) {
+  await dialog.locator('.v-select').filter({ hasText: 'Medication' }).click()
+  const listbox = page.getByRole('listbox')
+  await expect(listbox).toBeVisible()
+  const option = page.getByRole('option', { name })
+  if ((await option.count()) === 0) {
+    await page.keyboard.press('End')
+  }
+  await option.click()
+}
+
 /** Adds a medication from the catalog through the empty-state button or the Medications tab. */
 async function addMedication(page: Page, name: string, concentration?: string) {
   const emptyButton = page.getByRole('button', { name: 'Add medication' })
@@ -10,10 +22,7 @@ async function addMedication(page: Page, name: string, concentration?: string) {
   }
   await page.getByRole('button', { name: 'Add medication' }).first().click()
   const dialog = page.getByRole('dialog', { name: 'Medication' })
-  const field = dialog.getByRole('combobox', { name: 'Medication' })
-  await field.click()
-  await field.fill(name)
-  await page.getByRole('option', { name: new RegExp(`^${name} [a-z]+ ·`) }).click()
+  await pickMedication(page, dialog, new RegExp(`^${name} [a-z]+ ·`))
   if (concentration) await dialog.getByLabel('Vial strength (optional)').fill(concentration)
   await dialog.getByRole('button', { name: 'Save' }).click()
   await expect(page.getByText('Medication added')).toBeVisible()
@@ -112,10 +121,7 @@ test('projects levels while adding a medication, then draws a level backdrop on 
   await choose(dialog, 'How often', 'Weekly')
 
   // A medicine outside the catalog waits for the user's own values, and says whose they are.
-  const field = dialog.getByRole('combobox', { name: 'Medication' })
-  await field.click()
-  await field.fill('Something else')
-  await page.getByRole('option', { name: /^Something else/ }).click()
+  await pickMedication(page, dialog, /^Something else/)
   await expect(panel).toBeHidden()
   await dialog.getByLabel('Name', { exact: true }).fill('Trial drug')
   await dialog.getByLabel('Half-life', { exact: true }).fill('48')
@@ -474,10 +480,7 @@ test('editing a medication keeps a custom interval instead of resetting it to th
   await acceptDisclaimer(page)
   await page.getByRole('button', { name: 'Add medication' }).first().click()
   const dialog = page.getByRole('dialog', { name: 'Medication' })
-  const field = dialog.getByRole('combobox', { name: 'Medication' })
-  await field.click()
-  await field.fill('Compounded semaglutide')
-  await page.getByRole('option', { name: /^Compounded semaglutide [a-z]+ ·/ }).click()
+  await pickMedication(page, dialog, /^Compounded semaglutide [a-z]+ ·/)
   await choose(dialog, 'How often', 'Other')
   await dialog.getByLabel('Every').fill('3')
   await dialog.getByRole('button', { name: 'Save' }).click()

@@ -296,7 +296,6 @@ async function deleteMedication() {
 
           <v-card>
             <v-card-item>
-              <p class="gl-eyebrow">Reminder</p>
               <v-card-title>Dose reminder</v-card-title>
             </v-card-item>
             <v-card-text class="gl-stack">

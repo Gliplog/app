@@ -232,7 +232,6 @@ const lastResult = computed(() => {
 
       <v-card>
         <v-card-item>
-          <p class="gl-eyebrow">Good to know</p>
           <v-card-title>What syncs</v-card-title>
         </v-card-item>
         <v-card-text class="gl-stack">

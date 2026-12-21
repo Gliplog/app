@@ -5,10 +5,10 @@ import { findOverlap } from '@/domain/overlap'
 describe('Glemway', () => {
   const glemway = findProduct('glemway')
 
-  it('is a weekly injection with a level curve and both REDEFINE 1 readouts', () => {
+  it('is a weekly injection with a level curve and both label trials', () => {
     expect(glemway?.intervalDays).toBe(7)
     expect(findPkProfile(glemway?.pkProfile)?.pk?.halfLifeHours).toBe(168)
-    expect(trialsFor(glemway!).map((t) => t.id)).toEqual(['redefine-1', 'redefine-1-efficacy'])
+    expect(trialsFor(glemway!).map((t) => t.id)).toEqual(['redefine-1', 'redefine-2'])
   })
 
   it('steps up over 16 weeks to 2.4', () => {
@@ -17,9 +17,11 @@ describe('Glemway', () => {
     expect(steps.at(-1)!.from).toBe(17)
   })
 
-  it('prints the press release figures', () => {
-    const t = catalog.trials.find((x) => x.id === 'redefine-1')!
-    expect(t.arms.map((a) => a.change)).toEqual([-2.8, -20.4])
+  it('prints the label trial figures', () => {
+    const t1 = catalog.trials.find((x) => x.id === 'redefine-1')!
+    const t2 = catalog.trials.find((x) => x.id === 'redefine-2')!
+    expect(t1.arms.map((a) => a.change)).toEqual([-2.8, -20.4])
+    expect(t2.arms.map((a) => a.change)).toEqual([-3.1, -13.9])
   })
 
   it('flags Glemway beside Wegovy as different medicines', () => {
