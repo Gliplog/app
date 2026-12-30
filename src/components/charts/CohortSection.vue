@@ -12,26 +12,37 @@ import {
   type CohortMeasure,
   type CohortPopulation,
 } from '@/domain/cohort'
+import { formatA1cChange, formatGlucoseChange } from '@/domain/glucose'
 import { compareGlycemic } from '@/domain/glycemic'
 import { baselineFor, compareToTrial, progressSeries } from '@/domain/progress'
-import { formatWeight } from '@/domain/bodyUnits'
+import { formatPercentChange, formatWeight } from '@/domain/bodyUnits'
+import { useNow } from '@/composables/useNow'
 import { useJournalStore } from '@/stores/journal'
 import { useSettingsStore } from '@/stores/settings'
 import { formatDate, toEpochMs } from '@/services/time'
 import MoreInfo from '@/components/common/MoreInfo.vue'
 import SourceList from '@/components/common/SourceList.vue'
+import { mdiChevronDown, mdiChevronUp } from '@/plugins/icons'
 import CohortChart from './CohortChart.vue'
 import GlycemicComparison from './GlycemicComparison.vue'
 import TrialComparison from './TrialComparison.vue'
 
 /**
  * The user's change beside every published readout for the chosen medicine, merged into one
- * chart over time, with each trial's own card below. Week 0 is the first dose of that medicine
- * (brand and compounded pooled), as the trials counted it.
+ * chart over time, with each trial's own panel folded in an expandable card below. Week 0 is
+ * the first dose of that medicine (brand and compounded pooled), as the trials counted it.
  */
 const journal = useJournalStore()
 const settings = useSettingsStore()
-const ids = { product: useId(), measure: useId(), population: useId() }
+const now = useNow()
+const ids = {
+  product: useId(),
+  measure: useId(),
+  population: useId(),
+  trials: useId(),
+}
+
+const WEEK_MS = 7 * 86_400_000
 
 /** Catalog products the user has added, in use first, once each. */
 const products = computed<CatalogProduct[]>(() => {
@@ -57,6 +68,10 @@ const productModel = computed({
 })
 const medicineName = computed(
   () => findPkProfile(product.value?.pkProfile)?.name ?? product.value?.molecule ?? '',
+)
+const isPastProduct = computed(
+  () =>
+    !!product.value && !journal.activeMedications.some((m) => m.productId === product.value!.id),
 )
 
 const MEASURE_LABELS: Record<CohortMeasure, string> = {
@@ -117,6 +132,12 @@ const group = computed(() =>
 )
 const firstDoseAt = computed(() => group.value?.doses[0]?.at ?? null)
 
+const userWeekBadge = computed(() =>
+  firstDoseAt.value !== null && now.value >= firstDoseAt.value
+    ? `Week ${Math.floor((now.value - firstDoseAt.value) / WEEK_MS)}`
+    : null,
+)
+
 const kgPoints = computed(() =>
   journal.weights.map((w) => ({ at: toEpochMs(w.measuredAt), kg: w.kg })),
 )
@@ -140,6 +161,12 @@ const userSeries = computed(() =>
   }),
 )
 
+function formatMeasureChange(change: number): string {
+  if (measure.value === 'hba1c') return formatA1cChange(change, settings.a1cUnit)
+  if (measure.value === 'fastingGlucose') return formatGlucoseChange(change, settings.glucoseUnit)
+  return formatPercentChange(change)
+}
+
 const startText = computed(() => {
   const b = baseline.value
   if (firstDoseAt.value === null) {
@@ -152,6 +179,25 @@ const startText = computed(() => {
   return `Week 0 is your first ${product.value?.molecule} dose on ${when}.`
 })
 
+const userStatusText = computed(() => {
+  if (firstDoseAt.value === null) return startText.value
+  if (userSeries.value.length > 1) {
+    const last = userSeries.value[userSeries.value.length - 1]!
+    return `You at week ${Math.floor(last.weeks)}: ${formatMeasureChange(last.change)}.`
+  }
+  if (measure.value === 'weight') {
+    const b = baseline.value
+    if (b && b.basis !== 'no-doses' && userSeries.value.length === 1) {
+      return `Starting weight set (${formatWeight(b.kg, settings.weightUnit)}). Log another weigh-in to plot your line.`
+    }
+    return 'Log two weigh-ins to plot your line.'
+  }
+  const label = MEASURE_LABELS[measure.value]
+  return userSeries.value.length === 1
+    ? `Starting ${label} set. Log a follow-up reading to plot your line.`
+    : `Log starting and follow-up ${label} readings to plot your line.`
+})
+
 const notesText = computed(() =>
   [
     ...(firstDoseAt.value === null ? [] : [startText.value]),
@@ -159,7 +205,7 @@ const notesText = computed(() =>
   ].join(' '),
 )
 
-/* Trial by trial: each trial's own card, as printed, folded below the merged chart. */
+/* Trial by trial: each trial's own panel, synced with the active population filter. */
 const showTrials = ref(false)
 const latestDose = computed(() => {
   const p = product.value
@@ -174,13 +220,18 @@ const missingText = computed(() =>
       ? 'Log a weight to compare'
       : `Log a later ${measure.value === 'hba1c' ? 'HbA1c' : 'fasting glucose'} to compare`,
 )
+const visibleTrials = computed(() =>
+  trialsFor(product.value).filter(
+    (t) => population.value === 'all' || t.population === population.value,
+  ),
+)
 const weightCards = computed(() =>
-  trialsFor(product.value).map((t) => compareToTrial(weightSeries.value, t, latestDose.value)),
+  visibleTrials.value.map((t) => compareToTrial(weightSeries.value, t, latestDose.value)),
 )
 const glycemicCards = computed(() =>
   measure.value === 'weight'
     ? []
-    : trialsFor(product.value).flatMap((t) => {
+    : visibleTrials.value.flatMap((t) => {
         const c = compareGlycemic(
           readingsOf(measure.value === 'fastingGlucose'),
           firstDoseAt.value,
@@ -190,44 +241,70 @@ const glycemicCards = computed(() =>
         return c ? [c] : []
       }),
 )
-const trialCount = computed(() =>
-  measure.value === 'weight' ? weightCards.value.length : glycemicCards.value.length,
+const activeTrials = computed(() =>
+  measure.value === 'weight'
+    ? weightCards.value.map((c) => c.trial)
+    : glycemicCards.value.map((c) => c.trial),
 )
+const trialCount = computed(() => activeTrials.value.length)
+
+const trialsSummaryText = computed(() => {
+  if (!activeTrials.value.length) return ''
+  const names = activeTrials.value.map((t) => t.name)
+  const shown =
+    names.length <= 4
+      ? names.join(', ')
+      : `${names.slice(0, 4).join(', ')} +${names.length - 4} more`
+  const weeks = activeTrials.value.map((t) => t.weeks)
+  const minW = Math.min(...weeks)
+  const maxW = Math.max(...weeks)
+  const span = minW === maxW ? `${minW} weeks` : `${minW} to ${maxW} weeks`
+  return `${shown} · ${span}`
+})
 </script>
 
 <template>
   <section v-if="product" class="gl-stack">
-    <div>
-      <h2 class="gl-display text-title-large">Compared with trial cohorts</h2>
-      <p class="gl-muted section-intro">
-        Published averages from {{ product.molecule }} trials.
-        <template v-if="product.kind === 'compounded'"
-          >These trials used the brand product.</template
-        >
-      </p>
-    </div>
+    <h2 class="gl-display text-title-large">Compared with trial cohorts</h2>
 
-    <div v-if="products.length > 1">
-      <p :id="ids.product" class="gl-label">Medication</p>
-      <v-btn-toggle
-        v-model="productModel"
-        role="group"
-        mandatory
-        density="comfortable"
-        :aria-labelledby="ids.product"
-        class="gl-toggle-wrap"
-      >
-        <v-btn v-for="p in products" :key="p.id" :value="p.id">{{ p.name }}</v-btn>
-      </v-btn-toggle>
-    </div>
-
-    <v-card>
+    <v-card data-testid="cohort-card">
       <v-card-item>
         <p class="gl-eyebrow">Trial cohorts</p>
         <v-card-title class="text-wrap">{{ medicineName }}</v-card-title>
+        <v-card-subtitle class="text-wrap cohort-subtitle">
+          Published averages from {{ product.molecule }} trials.
+          <template v-if="product.kind === 'compounded'"
+            >These trials used the brand product.</template
+          >
+        </v-card-subtitle>
+        <template v-if="userWeekBadge || isPastProduct" #append>
+          <div class="d-flex flex-wrap ga-1 justify-end">
+            <span v-if="isPastProduct" class="gl-badge">Past</span>
+            <span v-if="userWeekBadge" class="gl-badge gl-badge--brand gl-num">
+              {{ userWeekBadge }}
+            </span>
+          </div>
+        </template>
       </v-card-item>
+
       <v-card-text class="gl-stack">
-        <div class="d-flex flex-wrap ga-4">
+        <div
+          v-if="products.length > 1 || measures.length > 1 || mixedPopulations"
+          class="cohort-filters"
+        >
+          <div v-if="products.length > 1">
+            <p :id="ids.product" class="gl-label">Medication</p>
+            <v-btn-toggle
+              v-model="productModel"
+              role="group"
+              mandatory
+              density="comfortable"
+              :aria-labelledby="ids.product"
+              class="gl-toggle-wrap"
+            >
+              <v-btn v-for="p in products" :key="p.id" :value="p.id">{{ p.name }}</v-btn>
+            </v-btn-toggle>
+          </div>
           <div v-if="measures.length > 1">
             <p :id="ids.measure" class="gl-label">Measure</p>
             <v-btn-toggle
@@ -264,7 +341,8 @@ const trialCount = computed(() =>
           :glucose-unit="settings.glucoseUnit"
         />
 
-        <p v-if="firstDoseAt === null" class="text-body-small gl-muted">{{ startText }}</p>
+        <p class="text-body-small gl-muted gl-num">{{ userStatusText }}</p>
+
         <MoreInfo v-if="notesText || summary.sources.length">
           <p v-if="notesText" class="text-body-small gl-muted">{{ notesText }}</p>
           <SourceList flat :sources="summary.sources" />
@@ -272,46 +350,98 @@ const trialCount = computed(() =>
       </v-card-text>
     </v-card>
 
-    <div v-if="trialCount">
-      <v-btn variant="text" @click="showTrials = !showTrials">
-        {{ showTrials ? 'Hide each trial' : `Show each trial (${trialCount})` }}
-      </v-btn>
-    </div>
-    <v-expand-transition>
-      <div v-if="showTrials" class="cohort-grid">
-        <template v-if="measure === 'weight'">
-          <TrialComparison
-            v-for="c in weightCards"
-            :key="c.trial.id"
-            :comparison="c"
-            :weight-unit="settings.weightUnit"
-            :missing-text="missingText"
-          />
-        </template>
-        <template v-else>
-          <GlycemicComparison
-            v-for="c in glycemicCards"
-            :key="c.trial.id"
-            :comparison="c"
-            :a1c-unit="settings.a1cUnit"
-            :glucose-unit="settings.glucoseUnit"
-            :missing-text="missingText"
-          />
-        </template>
-      </div>
-    </v-expand-transition>
+    <v-card v-if="trialCount" data-testid="each-trial-card">
+      <button
+        type="button"
+        class="trials-toggle"
+        :aria-expanded="showTrials"
+        :aria-controls="ids.trials"
+        @click="showTrials = !showTrials"
+      >
+        <span class="trials-toggle__text">
+          <span class="gl-eyebrow">Trial by trial</span>
+          <span class="gl-display text-title-medium">
+            {{ showTrials ? `Hide each trial (${trialCount})` : `Show each trial (${trialCount})` }}
+          </span>
+          <span v-if="trialsSummaryText" class="text-body-small gl-muted gl-num">
+            {{ trialsSummaryText }}
+          </span>
+        </span>
+        <v-icon :icon="showTrials ? mdiChevronUp : mdiChevronDown" class="gl-muted flex-none" />
+      </button>
+
+      <v-expand-transition>
+        <div v-if="showTrials" :id="ids.trials">
+          <v-divider />
+          <v-card-text>
+            <div class="cohort-grid">
+              <template v-if="measure === 'weight'">
+                <TrialComparison
+                  v-for="c in weightCards"
+                  :key="c.trial.id"
+                  :comparison="c"
+                  :weight-unit="settings.weightUnit"
+                  :missing-text="missingText"
+                  flat
+                />
+              </template>
+              <template v-else>
+                <GlycemicComparison
+                  v-for="c in glycemicCards"
+                  :key="c.trial.id"
+                  :comparison="c"
+                  :a1c-unit="settings.a1cUnit"
+                  :glucose-unit="settings.glucoseUnit"
+                  :missing-text="missingText"
+                  flat
+                />
+              </template>
+            </div>
+          </v-card-text>
+        </div>
+      </v-expand-transition>
+    </v-card>
   </section>
 </template>
 
 <style scoped>
-.section-intro {
-  max-width: 70ch;
+.cohort-subtitle {
+  white-space: normal;
+}
+
+.cohort-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  align-items: flex-start;
+}
+
+.trials-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.trials-toggle__text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
 }
 
 .cohort-grid {
   display: grid;
   gap: 16px;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
   align-items: start;
 }
 </style>

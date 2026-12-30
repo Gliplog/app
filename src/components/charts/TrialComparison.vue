@@ -11,12 +11,17 @@ import SourceList from '@/components/common/SourceList.vue'
  * The user's change beside one trial's published results at its final week, as labelled bars.
  * Rows carry their value as text, so identity never rests on colour or length.
  */
-const props = defineProps<{
-  comparison: TrialComparison
-  weightUnit: WeightUnit
-  /** What the user's row says when it has no value yet ("Log a dose to compare"). */
-  missingText: string
-}>()
+const props = withDefaults(
+  defineProps<{
+    comparison: TrialComparison
+    weightUnit: WeightUnit
+    /** What the user's row says when it has no value yet ("Log a dose to compare"). */
+    missingText: string
+    /** Render as a flat surface panel when embedded inside an expandable parent card. */
+    flat?: boolean
+  }>(),
+  { flat: false },
+)
 
 const trial = computed(() => props.comparison.trial)
 
@@ -61,7 +66,52 @@ const barWidth = (change: number | null) =>
 </script>
 
 <template>
-  <v-card>
+  <article v-if="flat" class="trial-panel gl-stack">
+    <div>
+      <p class="gl-eyebrow">Trial cohort</p>
+      <h3 class="gl-display text-title-medium text-wrap">
+        {{ trial.name }} · {{ trial.weeks }} weeks
+      </h3>
+    </div>
+
+    <div class="d-flex flex-wrap ga-2">
+      <span class="gl-badge gl-badge--info">{{ POPULATION_LABELS[trial.population] }}</span>
+      <span class="gl-badge gl-badge--brand">
+        {{ trial.measure === 'percent' ? 'Percent of starting weight' : 'Kilograms' }}
+      </span>
+    </div>
+    <p class="text-body-medium gl-muted">{{ trial.design }}.</p>
+
+    <ul class="bars" :aria-label="`Average weight change at week ${trial.weeks}, and yours`">
+      <li
+        v-for="row in rows"
+        :key="row.key"
+        :class="['bar', { 'bar--you': row.you, 'bar--placebo': row.placebo }]"
+      >
+        <span class="bar__label">
+          {{ row.label }}
+          <span v-if="row.yourDose" class="gl-badge gl-badge--good">Your dose</span>
+        </span>
+        <span class="bar__track" aria-hidden="true">
+          <span class="bar__fill" :style="{ width: barWidth(row.change) }" />
+        </span>
+        <span class="bar__value gl-num">
+          {{ row.change === null ? missingText : format(row.change) }}
+        </span>
+      </li>
+    </ul>
+
+    <MoreInfo>
+      <p class="text-body-small gl-muted">
+        Trial rows are group averages at week {{ trial.weeks }}; yours is your latest weigh-in by
+        then.
+        <template v-if="trial.measure === 'kg'">Reported in kg.</template>
+      </p>
+      <SourceList flat :sources="[trial.source]" :note="trial.analysis" />
+    </MoreInfo>
+  </article>
+
+  <v-card v-else>
     <v-card-item>
       <p class="gl-eyebrow">Trial cohort</p>
       <v-card-title class="text-wrap">{{ trial.name }} · {{ trial.weeks }} weeks</v-card-title>
@@ -107,6 +157,13 @@ const barWidth = (change: number | null) =>
 </template>
 
 <style scoped>
+.trial-panel {
+  padding: 16px;
+  border: 1px solid var(--gl-divider);
+  border-radius: var(--gl-radius-md);
+  background-color: var(--gl-surface);
+}
+
 .bars {
   list-style: none;
   margin: 0;

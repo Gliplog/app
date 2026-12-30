@@ -260,6 +260,20 @@ test('two medicines give two due cards with level backdrops', async ({ page }) =
   await expect(page.locator('.due-card .level-backdrop')).toHaveCount(2)
   await expect(page.locator('.due-card', { hasText: 'Wegovy' })).toContainText('Est. level')
   await expect(page.locator('.due-card', { hasText: 'Zepbound' })).toContainText('Est. level')
+
+  // On Progress, the Medication toggle lives inside the Trial cohorts card and updates the expandable trial card.
+  await page.getByRole('link', { name: 'Progress', exact: true }).first().click()
+  const cohortCard = page.getByTestId('cohort-card')
+  const eachTrialCard = page.getByTestId('each-trial-card')
+  await expect(cohortCard).toBeVisible()
+  await choose(cohortCard, 'Medication', 'Wegovy')
+  await expect(cohortCard).toContainText('Semaglutide')
+  await expect(eachTrialCard).toContainText('STEP 1')
+  await choose(cohortCard, 'Medication', 'Zepbound')
+  await expect(cohortCard).toContainText('Tirzepatide')
+  await expect(eachTrialCard).toContainText('SURMOUNT-1')
+  await eachTrialCard.getByRole('button', { name: /Show each trial/ }).click()
+  await expect(eachTrialCard.getByText('SURMOUNT-1 · 72 weeks')).toBeVisible()
 })
 
 test('shares a trend as an image and exports the journal as a PDF', async ({ page }) => {

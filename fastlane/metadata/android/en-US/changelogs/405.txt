@@ -1,0 +1,1 @@
+The Medication switcher now sits inside the Trial cohorts card with Measure and Trials. Show each trial is an expandable card that follows the Trials filter.
