@@ -735,10 +735,12 @@
     font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.01em;
-    line-height: 1;
-    white-space: nowrap;
+    line-height: 1.25;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
     padding: 5px 10px;
-    border-radius: var(--gl-radius-pill);
+    border-radius: 12px;
     background: var(--gl-surface-2);
     color: var(--gl-text-2);
   }
